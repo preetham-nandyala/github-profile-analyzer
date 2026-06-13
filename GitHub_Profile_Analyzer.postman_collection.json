@@ -1,0 +1,145 @@
+{
+	"info": {
+		"_postman_id": "b3e0c034-3158-450f-a9b0-4f51e0172e29",
+		"name": "GitHub Profile Analyzer API",
+		"description": "API collection for the GitHub Profile Analyzer backend service.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Analyze New Profile",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/profiles/analyze/octocat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"profiles",
+						"analyze",
+						"octocat"
+					]
+				},
+				"description": "Fetches data from GitHub, analyzes it, and stores it in the database."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Get All Profiles",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/profiles?page=1&limit=10&sortBy=developer_score&order=desc",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"profiles"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						},
+						{
+							"key": "sortBy",
+							"value": "developer_score"
+						},
+						{
+							"key": "order",
+							"value": "desc"
+						}
+					]
+				},
+				"description": "Retrieves all profiles stored in the database with optional pagination and sorting."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Get Single Profile",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/profiles/octocat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"profiles",
+						"octocat"
+					]
+				},
+				"description": "Retrieves a single profile's analysis from the database."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Search Profiles",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/profiles/search?username=oct",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"profiles",
+						"search"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "oct"
+						}
+					]
+				},
+				"description": "Searches for profiles using a partial username match."
+			},
+			"response": []
+		},
+		{
+			"name": "5. Re-analyze Profile",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/profiles/reanalyze/octocat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"profiles",
+						"reanalyze",
+						"octocat"
+					]
+				},
+				"description": "Refetches and updates the profile analysis from GitHub."
+			},
+			"response": []
+		}
+	]
+}
