@@ -11,8 +11,10 @@ async function initializeDatabase() {
         // Connect WITHOUT specifying the database, so we can create it
         const connection = await mysql.createConnection({
             host: process.env.DB_HOST || 'localhost',
+            port: process.env.DB_PORT || 3306,
             user: process.env.DB_USER || 'root',
-            password: process.env.DB_PASSWORD || ''
+            password: process.env.DB_PASSWORD || '',
+            ssl: process.env.DB_HOST !== 'localhost' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined
         });
 
         console.log('Reading schema.sql...');
